@@ -15,6 +15,26 @@ const Career = () => {
           <div className="career-info-box">
             <div className="career-info-in">
               <div className="career-role">
+                <h4>Freelancer</h4>
+                <h5>Self-Employed</h5>
+              </div>
+              <h3>NOW</h3>
+            </div>
+            <p>
+              Built and deployed the official web platform for{" "}
+              <a
+                href="https://trousseauinstyle.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Trousseau in Style
+              </a>
+              , a luxury bridal trousseau and festive gifting brand in Bengaluru. Features an interactive curated portfolio with category filtering, high-resolution galleries, and streamlined consultation booking.
+            </p>
+          </div>
+          <div className="career-info-box">
+            <div className="career-info-in">
+              <div className="career-role">
                 <h4>Full Stack Developer</h4>
                 <h5>DELTTECH</h5>
               </div>

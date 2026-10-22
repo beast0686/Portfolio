@@ -46,6 +46,17 @@
   font-weight: 300;
   margin: 0;
 }
+.career-info-box p a {
+  color: var(--accentColor);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 400;
+  transition: opacity 0.2s ease;
+}
+.career-info-box p a:hover {
+  opacity: 0.8;
+  text-decoration-color: #ffffff;
+}
 .career-info-in {
   display: flex;
   width: 40%;
