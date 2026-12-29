@@ -50,7 +50,7 @@ const Work = () => {
     {
       title: "Classical RAG for Semantic Search and Quantum Modules for Research Evaluation",
       category: "FastAPI, ReactJS",
-      tools: "MongoDB Vector Search, Neo4j Knowledge Graph, LLM-based entity extraction, Multi-LLM comparison dashboard",
+      tools: "MongoDB Vector Search, Neo4j Knowledge Graph, LLM-based entity extraction, Multi-LLM comparison dashboard, Variational quantum classifier on IBM Brisbane",
       image: "/images/projects/qrag.png",
     },
     {
@@ -73,8 +73,8 @@ const Work = () => {
     },
     {
       title: "Meme Wizard",
-      category: "Python, Flask",
-      tools: "HTML, CSS, JavaScript, MongoDB, Gemini API, Imgflip API",
+      category: "Python, FastAPI",
+      tools: "HTML, CSS, JavaScript, MongoDB, Fine-tuned Gemma 2B, Ollama, Imgflip API, Emotion detection",
       image: "/images/projects/meme_wizard.jpg",
     }
   ];

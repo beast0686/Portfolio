@@ -39,6 +39,24 @@ const Contact = () => {
             >
               Linkedin <MdArrowOutward />
             </a>
+            <a
+              href="https://scholar.google.com/citations?user=nc4oqqkAAAAJ&hl=en"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              Google Scholar <MdArrowOutward />
+            </a>
+            <a
+              href="https://orcid.org/0009-0000-0857-1164"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              ORCID <MdArrowOutward />
+            </a>
           </div>
           <div className="contact-box">
             <h2>

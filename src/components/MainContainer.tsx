@@ -2,6 +2,7 @@ import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Contact from "./Contact";
+import Credentials from "./Credentials";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
@@ -43,9 +44,10 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <WhatIDo />
             <Career />
             <Work />
-            <Suspense fallback={<div>Loading....</div>}>
+            <Suspense fallback={<div className="techstack">Loading....</div>}>
               <TechStack />
             </Suspense>
+            <Credentials />
             <Contact />
           </div>
         </div>

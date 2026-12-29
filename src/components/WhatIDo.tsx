@@ -138,6 +138,7 @@ const WhatIDo = () => {
                 <div className="what-tags">Matplotlib</div>
                 <div className="what-tags">Gemini API</div>
                 <div className="what-tags">OpenAI API</div>
+                <div className="what-tags">Ollama</div>
                 <div className="what-tags">RAG</div>
                 <div className="what-tags">Neo4j</div>
               </div>

@@ -17,7 +17,8 @@ export default function handleResize(
   camera.updateProjectionMatrix();
   const workTrigger = ScrollTrigger.getById("work");
   ScrollTrigger.getAll().forEach((trigger) => {
-    if (trigger != workTrigger) {
+    const isCredentials = trigger.vars.id?.startsWith("credentials-");
+    if (trigger != workTrigger && !isCredentials) {
       trigger.kill();
     }
   });

@@ -1,6 +1,8 @@
 import {
   FaGithub,
+  FaGoogleScholar,
   FaLinkedinIn,
+  FaOrcid,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { TbNotes } from "react-icons/tb";
@@ -11,15 +13,14 @@ const SocialIcons = () => {
   useEffect(() => {
     const social = document.getElementById("social") as HTMLElement;
 
-    social.querySelectorAll("span").forEach((item) => {
-      const elem = item as HTMLElement;
+    const cleanups = Array.from(social.querySelectorAll("span")).map((elem) => {
       const link = elem.querySelector("a") as HTMLElement;
 
-      const rect = elem.getBoundingClientRect();
-      let mouseX = rect.width / 2;
-      let mouseY = rect.height / 2;
+      let mouseX = elem.offsetWidth / 2;
+      let mouseY = elem.offsetHeight / 2;
       let currentX = 0;
       let currentY = 0;
+      let frame = 0;
 
       const updatePosition = () => {
         currentX += (mouseX - currentX) * 0.1;
@@ -28,10 +29,12 @@ const SocialIcons = () => {
         link.style.setProperty("--siLeft", `${currentX}px`);
         link.style.setProperty("--siTop", `${currentY}px`);
 
-        requestAnimationFrame(updatePosition);
+        frame = requestAnimationFrame(updatePosition);
       };
 
       const onMouseMove = (e: MouseEvent) => {
+        // Measure on every move: the icons shift when the window resizes
+        const rect = elem.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
@@ -45,13 +48,15 @@ const SocialIcons = () => {
       };
 
       document.addEventListener("mousemove", onMouseMove);
-
       updatePosition();
 
       return () => {
-        elem.removeEventListener("mousemove", onMouseMove);
+        document.removeEventListener("mousemove", onMouseMove);
+        cancelAnimationFrame(frame);
       };
     });
+
+    return () => cleanups.forEach((cleanup) => cleanup());
   }, []);
 
   return (
@@ -65,6 +70,26 @@ const SocialIcons = () => {
         <span>
           <a href="https://linkedin.com/in/aman-soudagar" target="_blank">
             <FaLinkedinIn />
+          </a>
+        </span>
+        <span>
+          <a
+            href="https://scholar.google.com/citations?user=nc4oqqkAAAAJ&hl=en"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Google Scholar"
+          >
+            <FaGoogleScholar />
+          </a>
+        </span>
+        <span>
+          <a
+            href="https://orcid.org/0009-0000-0857-1164"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="ORCID"
+          >
+            <FaOrcid />
           </a>
         </span>
         {/* <span>

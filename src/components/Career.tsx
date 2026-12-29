@@ -1,4 +1,74 @@
+import { ReactNode } from "react";
 import "./styles/Career.css";
+
+type Role = {
+  title: string;
+  company: string;
+  period: string;
+  year: string;
+  description: ReactNode;
+};
+
+const roles: Role[] = [
+  {
+    title: "Software Developer",
+    company: "Freelancer",
+    period: "Sep 2026 – Present · Bengaluru, India",
+    year: "NOW",
+    description: (
+      <>
+        Developed and deployed the official{" "}
+        <a
+          href="https://trousseauinstyle.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Trousseau in Style
+        </a>{" "}
+        website, with interactive galleries, category-based filtering, and streamlined consultation booking. Engineered StayWhereTo.in, a full-stack accommodation booking platform with dedicated Guest, Vendor, and Admin portals, real-time reservation holds, atomic capacity locking, offline payment verification, and host revenue tracking.
+      </>
+    ),
+  },
+  {
+    title: "Artificial Intelligence Engineer",
+    company: "DELTTECH",
+    period: "Aug 2026 – Present · Muscat, Oman · Remote",
+    year: "NOW",
+    description:
+      "Developed a bilingual Intelligent Document Processing and Verification System for the Distribution Code Review Panel (DCRP), enabling automated document processing and verification. Currently developing a bilingual RAG chatbot for the DCRP Public Portal and an AI inspection workflow that identifies faulty electric meter installations for BluField.",
+  },
+  {
+    title: "Full Stack Engineer",
+    company: "DELTTECH",
+    period: "Mar 2026 – Present · Muscat, Oman · Remote",
+    year: "NOW",
+    description: (
+      <>
+        Revamped and maintain the{" "}
+        <a href="https://oazri.com/" target="_blank" rel="noopener noreferrer">
+          Oazri
+        </a>{" "}
+        platform architecture to improve scalability, reliability, and user experience. Added a cross-platform iOS and Android app, Amwal Pay checkout, an automated vendor payout system, and a B2B model for government offices and educational institutions. Also delivered brand websites for Seasons Floral, DELTTECH, Elite Oman, and IBGTech.
+      </>
+    ),
+  },
+  {
+    title: "AI Engineer",
+    company: "Kazunov 1AI",
+    period: "Sep 2025 – Feb 2026 · Bengaluru, India · Hybrid",
+    year: "2025",
+    description:
+      "Streamlined underwriting workflows and improved data reliability with a real-time dashboard and integrated data validation. Standardized financial risk assessment with a rule-based engine that automates proposer Finance Scores. Strengthened health risk assessment with a scoring system combining quantitative risk metrics and Tele-MERT sentiment analysis.",
+  },
+  {
+    title: "Software Engineer Intern",
+    company: "Kazunov 1AI",
+    period: "Jun 2025 – Aug 2025 · Bengaluru, India · Hybrid",
+    year: "2025",
+    description:
+      "Three-month internship that led to a promotion to AI Engineer.",
+  },
+];
 
 const Career = () => {
   return (
@@ -12,50 +82,19 @@ const Career = () => {
           <div className="career-timeline">
             <div className="career-dot"></div>
           </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Freelancer</h4>
-                <h5>Self-Employed</h5>
+          {roles.map((role) => (
+            <div className="career-info-box" key={`${role.company}-${role.title}`}>
+              <div className="career-info-in">
+                <div className="career-role">
+                  <h4>{role.title}</h4>
+                  <h5>{role.company}</h5>
+                  <h6>{role.period}</h6>
+                </div>
+                <h3>{role.year}</h3>
               </div>
-              <h3>NOW</h3>
+              <p>{role.description}</p>
             </div>
-            <p>
-              Built and deployed the official web platform for{" "}
-              <a
-                href="https://trousseauinstyle.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Trousseau in Style
-              </a>
-              , a luxury bridal trousseau and festive gifting brand in Bengaluru. Features an interactive curated portfolio with category filtering, high-resolution galleries, and streamlined consultation booking.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>Full Stack Developer</h4>
-                <h5>DELTTECH</h5>
-              </div>
-              <h3>NOW</h3>
-            </div>
-            <p>
-              Architectural revamp of oazri.com to enhance platform scalability and user experience. Designed and developed a cross-platform mobile application for both iOS and Android, along with the Oazri B2B Business model for Government Offices and Educational Institutions. Developed an Intelligent Document Processing and Verification System for the Distribution Code Review Panel (DCRP). Currently developing an automated AI workflow to instantly detect faulty electric meter installations for BluField.
-            </p>
-          </div>
-          <div className="career-info-box">
-            <div className="career-info-in">
-              <div className="career-role">
-                <h4>AI Engineer Intern</h4>
-                <h5>Kazunov 1AI Private Limited</h5>
-              </div>
-              <h3>2025</h3>
-            </div>
-            <p>
-              Improved underwriting efficiency and data accuracy by building a real-time dashboard. Standardized risk evaluation by creating a rule engine for Finance Scores. Enhanced prediction accuracy with a health scoring system combining risk metrics and sentiment analysis.
-            </p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

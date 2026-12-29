@@ -177,7 +177,12 @@ export function setAllTimeline() {
     careerTimeline.fromTo(
       ".career-section",
       { y: 0 },
-      { y: "20%", duration: 0.5, delay: 0.2 },
+      {
+        // Cap at the section's bottom margin so a taller timeline can't overlap Work
+        y: (_i, el: HTMLElement) => Math.min(el.offsetHeight * 0.2, 250),
+        duration: 0.5,
+        delay: 0.2,
+      },
       0
     );
   } else {
